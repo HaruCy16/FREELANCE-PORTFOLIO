@@ -51,7 +51,12 @@ This is a freelance portfolio website of Cyrus Wilson, showcasing his skills whe
 2. Start the dev server: `npm run dev`
 3. Build for production: `npm run build` (output goes to `dist/`), then `npm run preview` to check it with the production security headers
 
-The contact form needs `EMAILJS_PUBLIC_KEY`, `EMAILJS_SERVICE_ID` and `EMAILJS_TEMPLATE_ID` set in Vercel. To test it locally, run `vercel dev` instead of `npm run dev`.
+The contact form needs your EmailJS keys. Either:
+
+- **Locally (and on Vercel):** copy `.env.example` to `.env.local` and fill in `VITE_EMAILJS_PUBLIC_KEY`, `VITE_EMAILJS_SERVICE_ID` and `VITE_EMAILJS_TEMPLATE_ID`. On Vercel, add the same `VITE_*` variables, then redeploy.
+- **Vercel only:** set `EMAILJS_PUBLIC_KEY`, `EMAILJS_SERVICE_ID` and `EMAILJS_TEMPLATE_ID`; the form fetches them from `/api/env`.
+
+The EmailJS template should use `{{name}}`, `{{email}}` and `{{message}}`.
 
 ## Usage
 

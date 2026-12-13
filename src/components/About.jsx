@@ -10,16 +10,16 @@ export default function About() {
       <div className={`${container} grid items-center gap-[clamp(2.5rem,7vw,6rem)] lg:grid-cols-[0.9fr_1.1fr]`}>
         <div
           data-reveal
-          className="relative max-w-[420px] lg:max-w-none before:absolute before:inset-[8%_-6%_-6%_8%] before:-z-10 before:rounded-[28px] before:border before:border-line-strong"
+          className="relative max-w-[400px] lg:max-w-[460px] before:absolute before:inset-[8%_-6%_-6%_8%] before:-z-10 before:rounded-[28px] before:border before:border-line-strong"
         >
           <img
             src={profile.aboutPhoto}
             alt={profile.name}
-            width="550"
-            height="550"
+            width="720"
+            height="900"
             loading="lazy"
             decoding="async"
-            className="aspect-square h-auto w-full rounded-[28px] object-cover"
+            className="aspect-[4/5] h-auto w-full rounded-[28px] object-cover"
           />
         </div>
 

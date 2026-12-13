@@ -96,20 +96,21 @@ export default function Hero() {
             aria-hidden="true"
             className="pointer-events-none absolute top-1/2 left-1/2 -z-10 w-[150%] max-w-none -translate-x-1/2 -translate-y-1/2 animate-spin-slow opacity-[0.07]"
           />
-          <div className="aspect-[4/5] rounded-[28px] bg-linear-150 from-accent-soft/80 via-white/[0.08] to-accent-2/70 p-px shadow-[0_40px_80px_-30px_rgb(59_130_246/0.45)]">
+          {/* Morphing blob: the ring and the photo share one animated border-radius */}
+          <div className="aspect-square animate-blob bg-linear-150 from-accent-soft/80 via-white/[0.08] to-accent-2/70 p-[3px] shadow-[0_40px_80px_-30px_rgb(59_130_246/0.55)] [border-radius:62%_38%_46%_54%/55%_44%_56%_45%]">
             <img
               src={profile.portrait}
               alt={`Portrait of ${profile.name}`}
-              width="480"
-              height="600"
+              width="893"
+              height="893"
               fetchPriority="high"
-              className="size-full rounded-[27px] object-cover"
+              className="size-full object-cover object-[62%_35%] [border-radius:inherit]"
             />
           </div>
-          <div className={`${floatChip} top-[12%] -left-[8%] lg:-left-[12%]`} aria-hidden="true">
+          <div className={`${floatChip} top-[10%] -left-[6%] lg:-left-[10%]`} aria-hidden="true">
             <FaCode /> Web Dev
           </div>
-          <div className={`${floatChip} -right-[8%] bottom-[10%] [animation-delay:-3s] lg:-right-[10%]`} aria-hidden="true">
+          <div className={`${floatChip} -right-[6%] bottom-[8%] [animation-delay:-3s] lg:-right-[10%]`} aria-hidden="true">
             <FaPlay /> Video Editing
           </div>
         </div>
