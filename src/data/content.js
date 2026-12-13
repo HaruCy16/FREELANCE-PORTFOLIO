@@ -83,17 +83,6 @@ export const projects = [
     color: "#4f9a6f",
   },
   {
-    title: "Weather App",
-    category: "web",
-    description: "Search any city and get its current weather.",
-    url: "https://modern-weather-website.vercel.app/",
-    image: "/projects_images/modern-weather-app.jpg",
-    alt: "Weather app on a phone showing a city skyline at night",
-    frame: "phone",
-    size: "tall",
-    color: "#6d7cff",
-  },
-  {
     title: "Genshin Impact Landing Page",
     category: "web",
     description: "A fan-made landing page inspired by the game, with a bold hero and character showcase.",
@@ -112,6 +101,18 @@ export const projects = [
     alt: "Pokedex web app showing Pikachu",
     frame: "browser",
     color: "#ef4444",
+  },
+  {
+    title: "Weatherly",
+    category: "web",
+    description:
+      "A weather app with current conditions, an hourly forecast and temperature chart, saved favourite cities, °C/°F and light or dark themes.",
+    url: "https://modern-weather-website.vercel.app/",
+    image: "/projects_images/weatherly.jpg",
+    alt: "Weatherly showing current conditions in Santa Cruz, Philippines: 29 degrees and partly cloudy",
+    frame: "browser",
+    size: "wide",
+    color: "#f2b36b",
   },
   {
     title: "Short Form Edit",
@@ -137,8 +138,7 @@ export const projects = [
 ];
 
 export const contact = {
-  email: "cywilson165@gmail.com",
-  phone: "(+63) 991 083 2030",
+  email: "cyrus.freelancer.ve.webdev@gmail.com",
 };
 
 // Leave a url empty ("") to hide that link until you have one.
