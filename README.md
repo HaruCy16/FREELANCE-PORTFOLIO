@@ -16,37 +16,55 @@ This is a freelance portfolio website of Cyrus Wilson, showcasing his skills whe
 
 ## Features
 
-- Responsive design
-- Smooth scrolling navigation
-- Hero section with image slider
-- Sections for About, Skills, Projects, and Connect
-- Burger menu for mobile navigation
-- Auto-hide navigation bar on scroll
+- Dark, minimal design with a drifting glow and grid in the hero
+- Rotating role title with a pause button
+- Scrolling strip of tools, filterable project grid with a cursor spotlight on each card
+- Sections fade in as you scroll; the nav highlights the current section and hides while scrolling down
+- Contact form with inline validation, sent through EmailJS
+- Responsive from phones to wide screens, keyboard accessible, and respects reduced-motion settings
 
 ## Technologies Used
 
-- HTML
-- CSS
-- JavaScript
-- Font Awesome for icons
-- Google Fonts for font family
+- React 19 + Vite
+- Tailwind CSS v4 (design tokens live in `@theme` in `src/index.css`)
+- EmailJS (`@emailjs/browser`) for the contact form, with keys served by a Vercel function (`api/env.js`)
+- React Icons (Font Awesome 6 set)
+- Google Fonts (Space Grotesk for headings, Inter for text)
+
+## Project Structure
+
+- `src/data/content.js` — all text, projects, services, tools and links. Edit this to update the portfolio.
+- `src/components/` — one component per section (Nav, Hero, Marquee, Projects, About, Services, Contact, Footer)
+- `src/components/ui.js` — shared Tailwind class lists (buttons, cards, headings)
+- `src/index.css` — Tailwind import, colour/font tokens, animations and the scroll-reveal effect
+- `public/` — images and files served as-is
+- `api/env.js` — Vercel function that returns the EmailJS keys
 
 ## Setup
 
-To set up the project locally, you can follow these steps:
+1. Clone the repository and install dependencies:
+   ```bash
+   git clone https://github.com/HaruCy16/FREELANCE-PORTFOLIO.git
+   cd FREELANCE-PORTFOLIO
+   npm install
+   ```
+2. Start the dev server: `npm run dev`
+3. Build for production: `npm run build` (output goes to `dist/`), then `npm run preview` to check it with the production security headers
 
-1. Clone the repository:
-   In your terminal;
-   "git clone https://github.com/yourusername/freelance-portfolio.git"
-2. Navigate to the project directory
-   cd freelance-portfolio
-3. Open "index.html" in your preferred web browser
+The contact form needs `EMAILJS_PUBLIC_KEY`, `EMAILJS_SERVICE_ID` and `EMAILJS_TEMPLATE_ID` set in Vercel. To test it locally, run `vercel dev` instead of `npm run dev`.
 
 ## Usage
 
-- Click on the navigation links to smoothly scroll to different sections of the page.
-- On mobile devices use the burger menu on the top-left corner to navigate.
-- Hero section image and subtitle changes automatically every 3 seconds with a fade-in and fade-out effect.
+- Click the navigation links to scroll to each section; on mobile, use the menu button at the top right.
+- The title under the name rotates every few seconds. Use the pause button to stop it.
+- All animation turns off when the device asks for reduced motion.
+- To add a project, add an entry to `projects` in `src/data/content.js` and put its screenshot in `public/projects_images/`. Use `crop` to choose which part of a tall screenshot shows in the card.
+
+## Security
+
+- **Security headers** (set in `vercel.json`): a strict Content-Security-Policy, clickjacking protection, HSTS, `nosniff`, a referrer policy and a permissions policy. `npm run build && npm run preview` serves the same headers locally, so test there after adding any new outside script, font or API.
+- **Contact form spam protection**: a hidden honeypot field, a minimum fill time, length limits, EmailJS headless-browser blocking, and one message per 30 seconds per browser.
+- **`/api/env`** only answers GET requests and is never cached. The EmailJS public key is meant to be public, so also restrict it to your domain in the EmailJS dashboard (Account → Security → Domain allowlist).
 
 ## Contributing
 

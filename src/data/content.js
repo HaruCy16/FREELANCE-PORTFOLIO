@@ -1,0 +1,150 @@
+// Everything the page displays lives here, so updating the portfolio
+// means editing this file, not the components.
+
+export const profile = {
+  name: "Cyrus Wilson",
+  roles: ["Web Developer", "Software QA", "Video Editor", "Content Creator", "Freelancer"],
+  // Shown as a small badge in the hero. Set to "" to hide it.
+  availability: "Available for freelance work",
+  intro:
+    "I build websites, edit videos and create content that is functional, polished and made to get results.",
+  portrait: "/profiles/hero_profile.jpg",
+  aboutPhoto: "/profiles/about_profile.jpg",
+  logo: "/brand/cyxs-logo.png",
+  about: [
+    "Hi! I'm Cyrus Wilson, a third-year Bachelor of Science in Information Technology student. Technology is my passion and my niche: I create websites, edit videos and photos, and make content on TikTok.",
+    "I deliver end-to-end digital work across web development, video editing and content creation. I keep refining my skills to stay current with industry standards and to bring real value to every client.",
+  ],
+  facts: [
+    { label: "Studying", value: "BS Information Technology, major in Business Analytics" },
+    { label: "Open to", value: "Freelance projects" },
+    // `wide: true` stretches a fact across the full row.
+    { label: "Focus", value: "Marketing · Content Creation · Web Development · Video Editing", wide: true },
+  ],
+  // Shown at the bottom of the About section. `icon` must be a key in About.jsx.
+  experience: [
+    { role: "Software Quality Assurance (SQA)", company: "7AI Ventures", icon: "qa" },
+    { role: "Video Editor", company: "7AI Ventures", icon: "video" },
+  ],
+};
+
+export const services = [
+  {
+    id: "web",
+    title: "Web Development",
+    text: "Responsive websites and landing pages that load fast and work on every screen.",
+    tools: ["HTML", "CSS", "JavaScript", "React", "Tailwind CSS", "PHP", "MySQL"],
+  },
+  {
+    id: "video",
+    title: "Video Editing",
+    text: "Short-form and long-form edits with clean pacing that keeps viewers watching.",
+    tools: ["CapCut", "Photoshop", "Canva"],
+  },
+  {
+    id: "content",
+    title: "Content Creation",
+    text: "Social content for TikTok and beyond, from first idea to final cut.",
+    tools: ["TikTok", "Canva", "CapCut"],
+  },
+];
+
+// The scrolling strip of tools under the hero. `icon` must be a key in Marquee.jsx.
+export const tools = [
+  { name: "HTML", icon: "html" },
+  { name: "CSS", icon: "css" },
+  { name: "JavaScript", icon: "js" },
+  { name: "React", icon: "react" },
+  { name: "Tailwind CSS", icon: "tailwind" },
+  { name: "PHP", icon: "php" },
+  { name: "MySQL", icon: "mysql" },
+  { name: "C++", icon: "cpp" },
+  { name: "VS Code", icon: "vscode" },
+  { name: "WebStorm", icon: "webstorm" },
+  { name: "Photoshop", icon: "photoshop" },
+  { name: "CapCut" },
+  { name: "Canva" },
+];
+
+// frame: "browser" (desktop screenshot), "phone" (mobile screenshot) or "video".
+// size: "wide" spans two columns, "tall" spans two rows (large screens only).
+// color: the glow behind the card and its hover border.
+export const projects = [
+  {
+    title: "Bella Vista Dining",
+    category: "web",
+    description:
+      "A restaurant website for Filipino food with a continental touch, with table reservations, menu preorders and a booking lookup.",
+    url: "https://bella-vista-dining.free.nf/",
+    image: "/projects_images/bella-vista-dining.jpg",
+    alt: "Bella Vista Dining homepage: Good food. Beautiful views. Better company.",
+    frame: "browser",
+    size: "wide",
+    color: "#4f9a6f",
+  },
+  {
+    title: "Weather App",
+    category: "web",
+    description: "Search any city and get its current weather.",
+    url: "https://modern-weather-website.vercel.app/",
+    image: "/projects_images/modern-weather-app.jpg",
+    alt: "Weather app on a phone showing a city skyline at night",
+    frame: "phone",
+    size: "tall",
+    color: "#6d7cff",
+  },
+  {
+    title: "Genshin Impact Landing Page",
+    category: "web",
+    description: "A fan-made landing page inspired by the game, with a bold hero and character showcase.",
+    url: "https://genshin-impact-sand.vercel.app/",
+    image: "/projects_images/genshin-impact.png",
+    alt: "Genshin Impact landing page",
+    frame: "browser",
+    color: "#e0a84e",
+  },
+  {
+    title: "Pokedex",
+    category: "web",
+    description: "Look up any Pokémon and see its type and details.",
+    url: "https://pokedex-ochre-omega-98.vercel.app/",
+    image: "/projects_images/pokedex_website.png",
+    alt: "Pokedex web app showing Pikachu",
+    frame: "browser",
+    color: "#ef4444",
+  },
+  {
+    title: "Short Form Edit",
+    category: "video",
+    description: "Vertical edits made for TikTok and Reels: raw footage in, scroll-stopping clip out.",
+    url: "https://drive.google.com/drive/folders/1LTXN8mzyyN5FT780dAIfHCiwqCVLcBAj?usp=sharing",
+    image: "/projects_images/short-form.png",
+    alt: "Short form video edit sample, raw versus edited",
+    frame: "video",
+    color: "#22d3ee",
+  },
+  {
+    title: "Long Form Edit — Taal, Little Vigan of the South",
+    category: "video",
+    description: "A travel feature with a clear story, steady pacing and bold titles.",
+    url: "https://drive.google.com/drive/folders/1OYMkLb6QvvjdBkOEKAnEAG0m1CT_Bo-a?usp=sharing",
+    image: "/projects_images/long_form_sample.png",
+    alt: "Long form video title card reading Taal, Little Vigan of the South",
+    frame: "video",
+    size: "wide",
+    color: "#facc15",
+  },
+];
+
+export const contact = {
+  email: "cywilson165@gmail.com",
+  phone: "(+63) 991 083 2030",
+};
+
+// Leave a url empty ("") to hide that link until you have one.
+export const socials = [
+  { name: "GitHub", url: "https://github.com/HaruCy16", icon: "github" },
+  { name: "LinkedIn", url: "https://www.linkedin.com/in/cyrus-wilson-59a28b265/", icon: "linkedin" },
+  { name: "TikTok", url: "", icon: "tiktok" },
+  { name: "Instagram", url: "https://www.instagram.com/_cywilson_/", icon: "instagram" },
+];
