@@ -31,9 +31,10 @@ function trackSpotlight(e) {
 
 /* ---------- Device frames ---------- */
 
-function BrowserFrame({ project }) {
+// Default placement is for project cards; pass className to place it elsewhere.
+export function BrowserFrame({ project, className = "absolute inset-x-[8%] top-14 rounded-t-xl group-hover:-translate-y-2" }) {
   return (
-    <div className="absolute inset-x-[8%] top-14 overflow-hidden rounded-t-xl border border-white/10 bg-[#15151a] shadow-[0_30px_60px_-20px_rgb(0_0_0/0.9)] transition-transform duration-500 ease-out-expo group-hover:-translate-y-2">
+    <div className={`${className} overflow-hidden border border-white/10 bg-[#15151a] shadow-[0_30px_60px_-20px_rgb(0_0_0/0.9)] transition-transform duration-500 ease-out-expo`}>
       <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2" aria-hidden="true">
         <span className="size-2.5 rounded-full bg-[#ff5f57]" />
         <span className="size-2.5 rounded-full bg-[#febc2e]" />
@@ -164,18 +165,18 @@ export default function Projects() {
   const shown = filter === "all" ? projects : projects.filter((p) => p.category === filter);
 
   return (
-    <section id="work" className={section}>
+    <section id="all-projects" className={`${section} pt-[clamp(8rem,14vw,10rem)]`}>
       <div className={container}>
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <header data-reveal className="grid justify-items-start gap-3.5">
-            <p className={eyebrow}>Selected work</p>
-            <h2 className="flex items-start gap-3 text-[clamp(2.5rem,6vw,4rem)] font-bold">
+            <p className={eyebrow}>All work</p>
+            <h1 className="flex items-start gap-3 text-[clamp(2.75rem,7vw,4.75rem)] font-bold">
               Projects
               <span className="mt-2 rounded-full border border-line px-2.5 py-0.5 font-sans text-sm font-semibold tracking-normal text-muted">
                 {String(projects.length).padStart(2, "0")}
               </span>
-            </h2>
-            <p className={sectionLead}>Websites I&apos;ve built and videos I&apos;ve edited.</p>
+            </h1>
+            <p className={sectionLead}>Every website I&apos;ve built and video I&apos;ve edited, in one place.</p>
           </header>
 
           <div

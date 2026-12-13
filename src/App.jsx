@@ -1,7 +1,7 @@
 import Nav from "./components/Nav.jsx";
 import Hero from "./components/Hero.jsx";
 import Marquee from "./components/Marquee.jsx";
-import Projects from "./components/Projects.jsx";
+import Featured from "./components/Featured.jsx";
 import About from "./components/About.jsx";
 import Services from "./components/Services.jsx";
 import Contact from "./components/Contact.jsx";
@@ -22,7 +22,7 @@ export default function App() {
       <main>
         <Hero />
         <Marquee />
-        <Projects />
+        <Featured />
         <About />
         <Services />
         <Contact />

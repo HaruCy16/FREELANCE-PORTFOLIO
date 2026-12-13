@@ -12,7 +12,34 @@ for (const { key, value } of vercel.headers.find((h) => h.source === "/(.*)").he
   previewHeaders[key] = value.replace("; upgrade-insecure-requests", ""); // localhost is plain http
 }
 
+// /projects → /projects/ locally too (Vercel does this with the redirect in vercel.json).
+const slashRedirect = (req, res, next) => {
+  if (req.url === "/projects" || req.url?.startsWith("/projects?")) {
+    res.writeHead(301, { Location: req.url.replace("/projects", "/projects/") });
+    return res.end();
+  }
+  next();
+};
+const projectsSlash = {
+  name: "projects-trailing-slash",
+  configureServer(server) {
+    server.middlewares.use(slashRedirect);
+  },
+  configurePreviewServer(server) {
+    server.middlewares.use(slashRedirect);
+  },
+};
+
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), projectsSlash],
   preview: { headers: previewHeaders },
+  // Two pages: the home page and /projects/.
+  build: {
+    rollupOptions: {
+      input: {
+        main: new URL("./index.html", import.meta.url).pathname,
+        projects: new URL("./projects/index.html", import.meta.url).pathname,
+      },
+    },
+  },
 });
