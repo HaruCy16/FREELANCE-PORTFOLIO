@@ -69,6 +69,7 @@ export const tools = [
 // frame: "browser" (desktop screenshot), "phone" (mobile screenshot) or "video".
 // size: "wide" spans two columns, "tall" spans two rows (large screens only).
 // color: the glow behind the card and its hover border.
+// featured: order on the home page timeline (1, 2…); summary and tags are shown there.
 export const projects = [
   {
     title: "Bella Vista Dining",
@@ -81,6 +82,36 @@ export const projects = [
     frame: "browser",
     size: "wide",
     color: "#4f9a6f",
+    featured: 1,
+    summary:
+      "A full restaurant website for Filipino food with a continental touch. Guests can reserve a table, preorder from the menu so their food is ready when they arrive, and look up their booking any time.",
+    tags: ["Table reservations", "Menu preorders", "Booking lookup"],
+  },
+  {
+    title: "JPCS Malvar Chapter Portal",
+    category: "web",
+    description:
+      "The official web portal of the Junior Philippine Computer Society, Malvar chapter: events, officers, a journal and an admin dashboard.",
+    url: "https://jpcs-malvar-webapp.vercel.app/",
+    image: "/projects_images/jpcs-malvar.jpg",
+    alt: "JPCS Malvar chapter portal homepage with the JPCS logo over a group photo of members",
+    frame: "browser",
+    color: "#4f7cff",
+    featured: 2,
+    summary:
+      "A full-stack portal for the Junior Philippine Computer Society at BatStateU TNEU Malvar. It showcases the chapter, its officers and events, publishes a journal of event recaps, and gives officers a role-based admin dashboard to manage it all.",
+    tags: ["React", "Supabase", "Admin dashboard", "Events & journal"],
+  },
+  {
+    title: "Weatherly",
+    category: "web",
+    description:
+      "A weather app with current conditions, an hourly forecast and temperature chart, saved favourite cities, °C/°F and light or dark themes.",
+    url: "https://modern-weather-website.vercel.app/",
+    image: "/projects_images/weatherly.jpg",
+    alt: "Weatherly showing current conditions in Santa Cruz, Philippines: 29 degrees and partly cloudy",
+    frame: "browser",
+    color: "#f2b36b",
   },
   {
     title: "Genshin Impact Landing Page",
@@ -101,18 +132,6 @@ export const projects = [
     alt: "Pokedex web app showing Pikachu",
     frame: "browser",
     color: "#ef4444",
-  },
-  {
-    title: "Weatherly",
-    category: "web",
-    description:
-      "A weather app with current conditions, an hourly forecast and temperature chart, saved favourite cities, °C/°F and light or dark themes.",
-    url: "https://modern-weather-website.vercel.app/",
-    image: "/projects_images/weatherly.jpg",
-    alt: "Weatherly showing current conditions in Santa Cruz, Philippines: 29 degrees and partly cloudy",
-    frame: "browser",
-    size: "wide",
-    color: "#f2b36b",
   },
   {
     title: "Short Form Edit",

@@ -11,7 +11,7 @@ export default function Footer() {
           &copy;{new Date().getFullYear()} {profile.name}. All rights reserved.
         </p>
         <SocialLinks />
-        <a href="#hero" className="inline-flex min-h-11 items-center gap-2 transition-colors hover:text-ink">
+        <a href="#top" className="inline-flex min-h-11 items-center gap-2 transition-colors hover:text-ink">
           Back to top <FaArrowUp aria-hidden="true" />
         </a>
       </div>

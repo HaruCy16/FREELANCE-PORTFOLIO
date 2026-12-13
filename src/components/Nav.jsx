@@ -5,6 +5,7 @@ import { btn, container } from "./ui.js";
 
 const links = [
   { id: "work", label: "Work" },
+  { id: "projects", label: "Projects", href: "/projects/" },
   { id: "about", label: "About" },
   { id: "services", label: "Services" },
   { id: "contact", label: "Contact" },
@@ -12,7 +13,10 @@ const links = [
 
 const cx = (...c) => c.filter(Boolean).join(" ");
 
-export default function Nav() {
+// page: "home" links to sections with #id; other pages link back to /#id.
+export default function Nav({ page = "home" }) {
+  const onHome = page === "home";
+  const to = (id) => (onHome ? `#${id}` : `/#${id}`);
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -72,7 +76,7 @@ export default function Nav() {
       )}
     >
       <nav className={cx(container, "flex h-full items-center justify-between")} aria-label="Main">
-        <a href="#hero" className="group flex items-center gap-3" aria-label="Cyrus Wilson, back to top">
+        <a href={onHome ? "#hero" : "/"} className="group flex items-center gap-3" aria-label={onHome ? "Cyrus Wilson, back to top" : "Cyrus Wilson, home"}>
           <img
             src={profile.logo}
             alt=""
@@ -92,12 +96,12 @@ export default function Nav() {
           )}
         >
           {links.map((l) => {
-            const isActive = active === l.id;
+            const isActive = l.id === "projects" ? !onHome : onHome && active === l.id;
             return (
               <a
                 key={l.id}
-                href={`#${l.id}`}
-                aria-current={isActive ? "true" : undefined}
+                href={l.href ?? to(l.id)}
+                aria-current={isActive ? (l.id === "projects" ? "page" : "true") : undefined}
                 onClick={() => setOpen(false)}
                 className={cx(
                   "relative px-3.5 py-2.5 text-[0.95rem] font-medium transition-colors hover:text-ink",
@@ -111,7 +115,7 @@ export default function Nav() {
             );
           })}
           <a
-            href="#contact"
+            href={to("contact")}
             onClick={() => setOpen(false)}
             className={cx(btn.primary, "min-h-10 px-[1.1rem] text-sm md:ml-3 max-md:mt-4")}
           >
