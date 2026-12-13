@@ -7,9 +7,11 @@ import Services from "./components/Services.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 import useReveal from "./hooks/useReveal.js";
+import useHashScroll from "./hooks/useHashScroll.js";
 
 export default function App() {
   useReveal();
+  useHashScroll();
   return (
     <>
       <a

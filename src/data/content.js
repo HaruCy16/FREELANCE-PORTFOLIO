@@ -88,21 +88,6 @@ export const projects = [
     tags: ["Table reservations", "Menu preorders", "Booking lookup"],
   },
   {
-    title: "JPCS Malvar Chapter Portal",
-    category: "web",
-    description:
-      "The official web portal of the Junior Philippine Computer Society, Malvar chapter: events, officers, a journal and an admin dashboard.",
-    url: "https://jpcs-malvar-webapp.vercel.app/",
-    image: "/projects_images/jpcs-malvar.jpg",
-    alt: "JPCS Malvar chapter portal homepage with the JPCS logo over a group photo of members",
-    frame: "browser",
-    color: "#4f7cff",
-    featured: 2,
-    summary:
-      "A full-stack portal for the Junior Philippine Computer Society at BatStateU TNEU Malvar. It showcases the chapter, its officers and events, publishes a journal of event recaps, and gives officers a role-based admin dashboard to manage it all.",
-    tags: ["React", "Supabase", "Admin dashboard", "Events & journal"],
-  },
-  {
     title: "Weatherly",
     category: "web",
     description:
@@ -122,6 +107,38 @@ export const projects = [
     alt: "Genshin Impact landing page",
     frame: "browser",
     color: "#e0a84e",
+  },
+  {
+    title: "JPCS Malvar Chapter Portal",
+    category: "web",
+    description:
+      "The official web portal of the Junior Philippine Computer Society, Malvar chapter: events, officers, a journal and an admin dashboard.",
+    url: "https://jpcs-malvar-webapp.vercel.app/",
+    image: "/projects_images/jpcs-malvar.jpg",
+    alt: "JPCS Malvar chapter portal homepage with the JPCS logo over a group photo of members",
+    frame: "browser",
+    size: "wide",
+    color: "#4f7cff",
+    featured: 2,
+    summary:
+      "A full-stack portal for the Junior Philippine Computer Society at BatStateU TNEU Malvar. It showcases the chapter, its officers and events, publishes a journal of event recaps, and gives officers a role-based admin dashboard to manage it all.",
+    tags: ["React", "Supabase", "Admin dashboard", "Events & journal"],
+  },
+  {
+    title: "WellNest — Mental Health Support System",
+    category: "web",
+    description:
+      "A mental-health check-in system for schools, first built for a client, Nova Schola. This is the public demo with a fictional school.",
+    url: "https://mental-health-therapeutic-system.site.je/",
+    image: "/projects_images/wellnest.jpg",
+    alt: "WellNest homepage: See the low tide coming, with a student's mood chart for the week and the counselor's view",
+    frame: "browser",
+    size: "wide",
+    color: "#3aa39a",
+    featured: 3,
+    summary:
+      "A mental-health support system for schools, first built for a client, Nova Schola. Students check in with a tap and take short self-assessments; counselors see each student's week as one line and spot who is struggling early. What's online is a public demo with a fictional school and invented data.",
+    tags: ["PHP", "MySQL", "Tailwind CSS", "Client project"],
   },
   {
     title: "Pokedex",
