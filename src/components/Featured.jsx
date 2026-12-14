@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { FaArrowRight, FaArrowUpRightFromSquare, FaPlay } from "react-icons/fa6";
 import { projects } from "../data/content.js";
 import { BrowserFrame } from "./Projects.jsx";
-import { btn, chip, container, eyebrow, section, sectionLead } from "./ui.js";
+import { btn, container, eyebrow, section, sectionLead } from "./ui.js";
 
 const featured = projects.filter((p) => p.featured).sort((a, b) => a.featured - b.featured);
 const videos = projects.filter((p) => p.category === "video");
@@ -71,6 +71,43 @@ function Row({ index, color, media, children }) {
   );
 }
 
+// "Purpose" (why it exists) and "Solution" (what it does about it), with an accent bar
+// on the side that faces the timeline.
+function PurposeSolution({ purpose, solution, color, flip }) {
+  const items = [
+    ["Purpose", purpose],
+    ["Solution", solution],
+  ].filter(([, text]) => text);
+  return (
+    <dl
+      style={{ "--c": color }}
+      className={`grid max-w-[48ch] gap-3.5 border-[color-mix(in_oklab,var(--c)_60%,transparent)] py-1 ${
+        flip ? "border-l-2 pl-4 lg:border-r-2 lg:border-l-0 lg:pr-4 lg:pl-0" : "border-l-2 pl-4"
+      }`}
+    >
+      {items.map(([label, text]) => (
+        <div key={label} className="grid gap-1">
+          <dt className="text-[0.72rem] font-semibold tracking-[0.14em] text-[var(--c)] uppercase">{label}</dt>
+          <dd className="text-[0.98rem] leading-relaxed text-ink/90">{text}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+// The project's own button plus a nudge for visitors who want something similar.
+function Actions({ flip, children }) {
+  return (
+    <div className={`mt-2 flex flex-wrap items-center gap-x-5 gap-y-3 ${flip ? "lg:flex-row-reverse" : ""}`}>
+      {children}
+      <a href="#contact" className="group inline-flex min-h-11 items-center gap-2 text-[0.95rem] font-semibold text-muted transition-colors hover:text-ink">
+        Want one like this? Let&apos;s talk
+        <FaArrowRight aria-hidden="true" className="text-[0.8rem] transition-transform duration-300 ease-out-expo group-hover:translate-x-1" />
+      </a>
+    </div>
+  );
+}
+
 function ProjectRow({ project, index }) {
   const number = String(index + 1).padStart(2, "0");
   return (
@@ -102,24 +139,15 @@ function ProjectRow({ project, index }) {
       </p>
       <h3 className="text-[clamp(1.6rem,3vw,2.25rem)] font-bold">{project.title}</h3>
       <p className="max-w-[48ch] text-[1.05rem] text-muted">{project.summary ?? project.description}</p>
-      {project.tags?.length > 0 && (
-        <ul className={`flex flex-wrap gap-2 ${index % 2 === 1 ? "lg:justify-end" : ""}`} aria-label="Highlights">
-          {project.tags.map((t) => (
-            <li key={t} className={chip}>
-              {t}
-            </li>
-          ))}
-        </ul>
+      {(project.purpose || project.solution) && (
+        <PurposeSolution purpose={project.purpose} solution={project.solution} color={project.color} flip={index % 2 === 1} />
       )}
-      <a
-        href={project.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`${btn.ghost} mt-2 min-h-11`}
-      >
-        Visit live site <FaArrowUpRightFromSquare aria-hidden="true" />
-        <span className="sr-only">(opens in a new tab)</span>
-      </a>
+      <Actions flip={index % 2 === 1}>
+        <a href={project.url} target="_blank" rel="noopener noreferrer" className={`${btn.primary} min-h-11`}>
+          {project.cta ?? "Visit live site"} <FaArrowUpRightFromSquare aria-hidden="true" />
+          <span className="sr-only">(opens in a new tab)</span>
+        </a>
+      </Actions>
     </Row>
   );
 }
@@ -161,9 +189,19 @@ function VideoRow({ index }) {
         Video
       </p>
       <h3 className="text-[clamp(1.6rem,3vw,2.25rem)] font-bold">Video editing</h3>
-      <p className="max-w-[44ch] text-[1.05rem] text-muted">
-        Short-form for TikTok and Reels, long-form for YouTube. Clean cuts, steady pacing, bold titles.
-      </p>
+      <p className="max-w-[44ch] text-[1.05rem] text-muted">Short-form for TikTok and Reels, long-form for YouTube.</p>
+      <PurposeSolution
+        color="#22d3ee"
+        flip={index % 2 === 1}
+        purpose="Raw footage doesn't hold attention, and people scroll past in seconds."
+        solution="Tight cuts, captions, steady pacing and bold titles that keep viewers watching to the end."
+      />
+      <Actions flip={index % 2 === 1}>
+        <a href={videos[0].url} target="_blank" rel="noopener noreferrer" className={`${btn.primary} min-h-11`}>
+          Watch samples <FaArrowUpRightFromSquare aria-hidden="true" />
+          <span className="sr-only">(opens in a new tab)</span>
+        </a>
+      </Actions>
     </Row>
   );
 }
