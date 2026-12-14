@@ -69,7 +69,8 @@ export const tools = [
 // frame: "browser" (desktop screenshot), "phone" (mobile screenshot) or "video".
 // size: "wide" spans two columns, "tall" spans two rows (large screens only).
 // color: the glow behind the card and its hover border.
-// featured: order on the home page timeline (1, 2…); summary and tags are shown there.
+// featured: order on the home page timeline (1, 2…). summary, purpose, solution and cta
+// (the button label) are shown there.
 export const projects = [
   {
     title: "Bella Vista Dining",
@@ -84,8 +85,70 @@ export const projects = [
     color: "#4f9a6f",
     featured: 1,
     summary:
-      "A full restaurant website for Filipino food with a continental touch. Guests can reserve a table, preorder from the menu so their food is ready when they arrive, and look up their booking any time.",
-    tags: ["Table reservations", "Menu preorders", "Booking lookup"],
+      "A restaurant website for Filipino food with a continental touch.",
+    purpose:
+      "Let guests book a table and order ahead without having to call or message the restaurant.",
+    solution:
+      "Online table reservations, menu preorders so food is ready on arrival, and a booking lookup guests can check any time.",
+    cta: "See the reservation flow",
+  },
+  {
+    title: "JPCS Malvar Chapter Portal",
+    category: "web",
+    description:
+      "The official web portal of the Junior Philippine Computer Society, Malvar chapter: events, officers, a journal and an admin dashboard.",
+    url: "https://jpcs-malvar-webapp.vercel.app/",
+    image: "/projects_images/jpcs-malvar.jpg",
+    alt: "JPCS Malvar chapter portal homepage with the JPCS logo over a group photo of members",
+    frame: "browser",
+    color: "#4f7cff",
+    featured: 3,
+    summary:
+      "The official web portal of the Junior Philippine Computer Society, BatStateU TNEU Malvar chapter.",
+    purpose:
+      "Give the chapter one official home for its events, officers and news.",
+    solution:
+      "A public portal with events, officer profiles and a journal, plus an admin dashboard so officers can update it themselves.",
+    cta: "Explore the portal",
+  },
+  {
+    title: "WellNest — Mental Health Support System",
+    category: "web",
+    description:
+      "A mental-health check-in system for schools, first built for a client, Nova Schola. This is the public demo with a fictional school.",
+    url: "https://mental-health-therapeutic-system.site.je/",
+    image: "/projects_images/wellnest.jpg",
+    alt: "WellNest homepage: See the low tide coming, with a student's mood chart for the week and the counselor's view",
+    frame: "browser",
+    color: "#3aa39a",
+    featured: 4,
+    summary:
+      "A mental-health support system for schools, first built for a client, Nova Schola. The live site is a public demo with a fictional school.",
+    purpose:
+      "Help guidance offices notice students who are struggling early, before it becomes a crisis.",
+    solution:
+      "One-tap daily mood check-ins and short self-assessments, with a counselor view that puts falling trends and high-risk results first.",
+    cta: "Try the live demo",
+  },
+  {
+    title: "SideKick",
+    category: "web",
+    description:
+      "A freelance management ERP: projects, tasks, notes and reporting for freelancers, project managers and their clients.",
+    url: "https://sidekick.page.gd/sidekick/",
+    image: "/projects_images/sidekick.jpg",
+    alt: "SideKick homepage: Plan clearly. Deliver faster. Keep clients close. With a delivery analytics dashboard",
+    frame: "browser",
+    size: "wide",
+    color: "#6d7cff",
+    featured: 2,
+    summary:
+      "A freelance management ERP for freelancers, project managers and the clients they work for.",
+    purpose:
+      "Keep freelancers, managers and clients on the same page, instead of scattered chats and spreadsheets.",
+    solution:
+      "Role-based dashboards for projects, tasks, notes and delivery reports, with demo accounts for every role.",
+    cta: "Try the demo dashboard",
   },
   {
     title: "Weatherly",
@@ -107,38 +170,6 @@ export const projects = [
     alt: "Genshin Impact landing page",
     frame: "browser",
     color: "#e0a84e",
-  },
-  {
-    title: "JPCS Malvar Chapter Portal",
-    category: "web",
-    description:
-      "The official web portal of the Junior Philippine Computer Society, Malvar chapter: events, officers, a journal and an admin dashboard.",
-    url: "https://jpcs-malvar-webapp.vercel.app/",
-    image: "/projects_images/jpcs-malvar.jpg",
-    alt: "JPCS Malvar chapter portal homepage with the JPCS logo over a group photo of members",
-    frame: "browser",
-    size: "wide",
-    color: "#4f7cff",
-    featured: 2,
-    summary:
-      "A full-stack portal for the Junior Philippine Computer Society at BatStateU TNEU Malvar. It showcases the chapter, its officers and events, publishes a journal of event recaps, and gives officers a role-based admin dashboard to manage it all.",
-    tags: ["React", "Supabase", "Admin dashboard", "Events & journal"],
-  },
-  {
-    title: "WellNest — Mental Health Support System",
-    category: "web",
-    description:
-      "A mental-health check-in system for schools, first built for a client, Nova Schola. This is the public demo with a fictional school.",
-    url: "https://mental-health-therapeutic-system.site.je/",
-    image: "/projects_images/wellnest.jpg",
-    alt: "WellNest homepage: See the low tide coming, with a student's mood chart for the week and the counselor's view",
-    frame: "browser",
-    size: "wide",
-    color: "#3aa39a",
-    featured: 3,
-    summary:
-      "A mental-health support system for schools, first built for a client, Nova Schola. Students check in with a tap and take short self-assessments; counselors see each student's week as one line and spot who is struggling early. What's online is a public demo with a fictional school and invented data.",
-    tags: ["PHP", "MySQL", "Tailwind CSS", "Client project"],
   },
   {
     title: "Pokedex",
