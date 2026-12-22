@@ -195,7 +195,7 @@ export const projects = [
     title: "Long Form Edit — Taal, Little Vigan of the South",
     category: "video",
     description: "A travel feature with a clear story, steady pacing and bold titles.",
-    url: "https://drive.google.com/drive/folders/1OYMkLb6QvvjdBkOEKAnEAG0m1CT_Bo-a?usp=sharing",
+    url: "https://drive.google.com/drive/folders/1dhBo4T3uXW3b_rJmwlqRppE9quhI2Vwb",
     image: "/projects_images/long_form_sample.png",
     alt: "Long form video title card reading Taal, Little Vigan of the South",
     frame: "video",
@@ -212,6 +212,6 @@ export const contact = {
 export const socials = [
   { name: "GitHub", url: "https://github.com/HaruCy16", icon: "github" },
   { name: "LinkedIn", url: "https://www.linkedin.com/in/cyrus-wilson-59a28b265/", icon: "linkedin" },
-  { name: "TikTok", url: "", icon: "tiktok" },
+  { name: "TikTok", url: "https://www.tiktok.com/@dev.create.cyy", icon: "tiktok" },
   { name: "Instagram", url: "https://www.instagram.com/_cywilson_/", icon: "instagram" },
 ];
